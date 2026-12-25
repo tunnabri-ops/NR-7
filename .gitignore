@@ -1,0 +1,6 @@
+node_modules/
+.nr7-history.json
+nr7.json
+briefing*.md
+briefing*.html
+*.log

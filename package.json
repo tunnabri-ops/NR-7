@@ -1,0 +1,14 @@
+{
+  "name": "nr-7",
+  "version": "1.0.0",
+  "description": "Your own news radar: one ranked daily briefing from your RSS/Atom feeds. No API key, zero dependencies.",
+  "type": "module",
+  "bin": { "nr7": "bin/nr7.js" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/nr7.js serve"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "keywords": ["news", "rss", "atom", "briefing", "digest", "radar", "mcp"]
+}
