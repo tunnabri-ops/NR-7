@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NR-7 Studio — news radar</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; }
+  textarea, input { width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; margin: .35rem 0 .9rem; }
+  textarea { min-height: 150px; font-family: ui-monospace, monospace; font-size: .85rem; }
+  button { font: inherit; padding: .55rem 1.1rem; cursor: pointer; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .meta { opacity: .72; font-size: .9rem; }
+  article { border-top: 1px solid #8886; padding: .8rem 0; }
+  .score { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>NR-7 Studio</h1>
+<p>Paste RSS/Atom XML (or load the sample), set what you care about, and get a ranked briefing.
+Everything runs in your browser — nothing is uploaded.</p>
+
+<label>Feed XML
+  <textarea id="xml" placeholder="&lt;rss&gt;…&lt;/rss&gt; or &lt;feed&gt;…&lt;/feed&gt;"></textarea>
+</label>
+<div class="row">
+  <label>Interests (comma separated)<input id="interests" value="open source, agent, release"></label>
+  <label>Block terms (comma separated)<input id="block" value="celebrity gossip"></label>
+</div>
+<button id="sample" type="button">Load sample feed</button>
+<button id="build" type="button">Build briefing</button>
+<p class="meta" id="status"></p>
+<main id="out"></main>
+
+<script type="module">
+import { parseFeed, buildBriefing } from "/src/radar.js";
+
+const $ = (id) => document.getElementById(id);
+const list = (value) => value.split(",").map((s) => s.trim()).filter(Boolean);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+$("sample").addEventListener("click", async () => {
+  const response = await fetch("/examples/sample-feed.xml");
+  $("xml").value = await response.text();
+  $("status").textContent = "Sample feed loaded.";
+});
+
+$("build").addEventListener("click", () => {
+  const items = parseFeed($("xml").value, "pasted feed");
+  if (!items.length) {
+    $("status").textContent = "No items found — is that valid RSS or Atom XML?";
+    $("out").innerHTML = "";
+    return;
+  }
+  const briefing = buildBriefing(items, {
+    threshold: 0,
+    profile: { interests: list($("interests").value), block: list($("block").value) },
+  });
+  $("status").textContent =
+    `${briefing.stats.selected} stories from ${briefing.stats.collected} collected ` +
+    `(${briefing.stats.afterDedupe} after de-duplication, ${briefing.stats.blocked} blocked).`;
+  $("out").innerHTML = briefing.groups.map((group) => `
+    <section><h2>${esc(group.category)}</h2>${group.items.map((item) => `
+      <article>
+        <h3><a href="${esc(item.url)}" rel="noopener noreferrer">${esc(item.title)}</a></h3>
+        <p class="meta"><span class="score">${item.score}/10</span> · ${esc(item.source)}
+        ${item.merged ? `· +${item.merged} duplicate coverage merged` : ""}</p>
+        ${item.brief ? `<p>${esc(item.brief)}</p>` : ""}
+        <p class="meta">${item.reasons.map(esc).join(" · ")}</p>
+      </article>`).join("")}</section>`).join("");
+});
+</script>
+</body>
+</html>
