@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example Tech Feed</title>
+    <link>https://example.com/</link>
+    <description>Sample data for NR-7 — fictional stories, real format.</description>
+    <item>
+      <title>Open source agent toolkit reaches 1.0 release</title>
+      <link>https://example.com/agent-toolkit-1-0?utm_source=feed</link>
+      <description>The maintainers shipped a stable release with a plugin API and migration guide. Early users report faster local runs and clearer error messages.</description>
+      <pubDate>Fri, 25 Dec 2026 20:00:00 GMT</pubDate>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>Open source agent toolkit hits 1.0</title>
+      <link>https://example.org/agent-toolkit</link>
+      <description>Duplicate coverage of the same release from another outlet.</description>
+      <pubDate>Fri, 25 Dec 2026 21:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Database engine cuts query latency in new benchmark</title>
+      <link>https://example.com/db-benchmark</link>
+      <description>A new storage layout halves p95 latency on analytical workloads. The team published the benchmark harness so others can reproduce the numbers.</description>
+      <pubDate>Fri, 25 Dec 2026 18:30:00 GMT</pubDate>
+      <category>Engineering</category>
+    </item>
+    <item>
+      <title>Celebrity gossip roundup of the week</title>
+      <link>https://example.com/gossip</link>
+      <description>Who wore what, and where.</description>
+      <pubDate>Fri, 25 Dec 2026 22:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Climate study maps coastal flood risk street by street</title>
+      <link>https://example.com/flood-risk</link>
+      <description>Researchers combined tide gauges with elevation data to produce public flood-risk maps. City planners say the maps will guide drainage upgrades.</description>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Science</category>
+    </item>
+  </channel>
+</rss>

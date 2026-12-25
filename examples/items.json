@@ -1,0 +1,4 @@
+[
+  {"title": "Open source agent toolkit reaches 1.0 release", "url": "https://example.com/agent-toolkit-1-0", "summary": "The maintainers shipped a stable release with a plugin API and migration guide. Early users report faster local runs.", "source": "Example", "publishedAt": "2026-12-25T20:00:00Z", "categories": ["AI"]},
+  {"title": "Database engine cuts query latency in new benchmark", "url": "https://example.com/db-benchmark", "summary": "A new storage layout halves p95 latency on analytical workloads. The benchmark harness is public.", "source": "Example", "publishedAt": "2026-12-25T18:30:00Z", "categories": ["Engineering"]}
+]
